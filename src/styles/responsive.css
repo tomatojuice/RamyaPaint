@@ -251,3 +251,17 @@ dialog h2 {
   nav button { height: 46px; }
   nav svg { width: 20px; height: 20px; }
 }
+
+/* Compact landscape and resizable tablet windows. */
+@media (min-width: 831px) {
+  nav { max-height: calc(100% - 12px); overflow-y: auto; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  header { height: 44px; }
+  main { height: calc(100dvh - 44px); }
+  nav { padding-block: 2px; }
+  nav button { height: 38px; }
+  aside { bottom: 44px; max-height: calc(100% - 44px); }
+  dialog { padding: 12px 16px; max-height: 94dvh; overflow-y: auto; }
+}
+dialog .bar:has(#files) button { min-width: 96px; }

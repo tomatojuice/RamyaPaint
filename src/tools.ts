@@ -1,3 +1,5 @@
+import { bridge, native, readBinary } from "./store";
+import { language } from "./i18n";
 import { tr } from "./i18n";
 import { writing } from "./writing";
 import {
@@ -6,7 +8,7 @@ import {
   Type,
   PaintBucket,
   ImagePlus,
-  Camera,
+  Camera, FolderOpen,
   ChevronDown,
   Brush,
   Eraser,
@@ -298,14 +300,48 @@ for (const k of Object.keys(tools))
   );
 click("pick", () => choose(mode === "shape" ? "shape" : "brush"));
 click("drop", () => tool("picker"));
+const photoText = {
+  ja: ["ファイル", "設定でカメラへのアクセスを許可してください"],
+  en: ["Files", "Allow camera access in Settings"],
+  "zh-CN": ["文件","请在设置中允许使用相机"],
+  ko: ["파일", "설정에서 카메라 접근을 허용하세요"],
+  es: ["Archivos", "Permite el acceso a la cámara en Ajustes"],
+  "pt-BR": ["Arquivos", "Permita o acesso à câmera nas configurações"],
+  hi: ["फ़ाइलें", "सेटिंग में कैमरे का ऐक्सेस दें"],
+  ru: ["Файлы", "Разрешите доступ к камере в настройках"],
+};
+let picking = false;
+async function choosePhoto(source: string) {
+  if (picking) return;
+  if (p().layers.length > 38) return toast("空きレイヤーが2枚必要です");
+  const work = w, page = p();
+  picking = true;
+  try {
+    const info = await bridge("pickPhoto",source);
+    if (!info) return;
+    try {
+      const {size,type} = JSON.parse(info);
+      const bytes = await readBinary("photo",size);
+      if (work === w && page === p()) await insertPhoto(new Blob([bytes],{type}));
+    } finally {
+      await bridge("releasePhoto");
+    }
+  } catch (err) {
+    toast(err instanceof Error && err.message === "cameraDenied"
+      ? photoText[language][1] : "ファイルエラー");
+  } finally {
+    picking = false;
+  }
+}
 function photoMenu() {
   dialog(
     "写真を追加",
-    `<div class="bar">${btn("cam", Camera, "撮影", true)}${btn("album", ImagePlus, "写真を選ぶ", true)}</div><p>${tr("写真と、その上に描ける透明レイヤーを追加します。")}</p>`,
+    `<div class="bar">${btn("cam", Camera, "撮影", true)}${btn("album", ImagePlus, "写真を選ぶ", true)}${native ? btn("files",FolderOpen,photoText[language][0],true) : ""}</div><p>${tr("写真と、その上に描ける透明レイヤーを追加します。")}</p>`,
   );
-  for (const id of ["cam", "album"])
+  for (const id of native ? ["cam", "album", "files"] : ["cam", "album"])
     click(id, () => {
       modal.close();
+      if (native) return choosePhoto(id);
       field(id === "cam" ? "camera" : "image").click();
     });
 }
@@ -314,7 +350,9 @@ for (const id of ["image", "camera"])
     const input = field(id),
       f = input.files?.[0];
     input.value = "";
-    if (!f) return;
+    if (f) await insertPhoto(f);
+  };
+async function insertPhoto(f: Blob) {
     if (p().layers.length > 38) return toast("空きレイヤーが2枚必要です");
     const original = w,
       originalPage = p();
@@ -363,4 +401,4 @@ for (const id of ["image", "camera"])
     });
     tool("brush");
     toast("十字矢印で写真を移動・拡大縮小・回転できます");
-  };
+  }

@@ -1,9 +1,10 @@
+import { pickPhoto } from "./importMedia";
 import * as fs from "expo-file-system/legacy";
 import { File } from "expo-file-system";
 import * as picker from "expo-document-picker";
 import * as sharing from "expo-sharing";
 import { openDatabaseAsync } from "expo-sqlite";
-import { toByteArray } from "base64-js";
+import { fromByteArray, toByteArray } from "base64-js";
 
 const root = fs.documentDirectory + "paint-v2/";
 const valid = (name: string) => /^[a-f0-9]{64}\.(png|jpg|webp)$/.test(name);
@@ -34,29 +35,56 @@ const init = async () => {
 let ready: ReturnType<typeof init> | undefined;
 type Job = { action: string; key: string; data: string };
 let selected: string | undefined;
-const opts = { encoding: fs.EncodingType.Base64 };
+let photo: File | undefined;
+
 export async function handle({
   action,
   key,
   data,
 }: Job): Promise<string | null> {
+  if (action === "pickPhoto") {
+    const result = await pickPhoto(key);
+    if (!result) return null;
+    photo = result.file;
+    return JSON.stringify({ size: photo.size, type: result.type });
+  }
+  if (action === "releasePhoto") {
+    const previous = photo;
+    photo = undefined;
+    if (previous?.exists) previous.delete();
+    return null;
+  }
+  if (action === "open") {
+    const file = await picker.getDocumentAsync({
+      type: "*/*", multiple: false, copyToCacheDirectory: true,
+    });
+    if (file.canceled) return null;
+    const item = file.assets[0];
+    if (!/\.rpaint$/i.test(item.name.trim())) throw Error("作品ファイルを選んでください");
+    selected = item.uri;
+    return String(new File(selected).size);
+  }
+  if (action === "read") {
+    const uri = key === "selected" ? selected : key === "photo" ? photo?.uri : path(key);
+    if (!uri) throw Error("不明な画像です");
+    const {position, length} = JSON.parse(data);
+    if (!Number.isSafeInteger(position) || position < 0 ||
+        !Number.isSafeInteger(length) || length < 1 || length > 384 * 1024)
+      throw Error("ファイルエラー");
+    const file = new File(uri);
+    if (position + length > file.size) throw Error("ファイルエラー");
+    const stream = file.open();
+    try {
+      stream.offset = position;
+      return fromByteArray(stream.readBytes(length));
+    } finally {
+      stream.close();
+    }
+  }
   const db = await (ready ??= init().catch((e) => {
     ready = undefined;
     throw e;
   }));
-  if (action === "open") {
-    const file = await picker.getDocumentAsync({ copyToCacheDirectory: true });
-    if (file.canceled) return null;
-    if (!file.assets[0].name.endsWith(".rpaint"))
-      throw Error("作品ファイルを選んでください");
-    selected = file.assets[0].uri;
-    return String(new File(selected).size);
-  }
-  if (action === "read") {
-    const uri = key === "selected" ? selected : path(key);
-    if (!uri) throw Error("不明な画像です");
-    return fs.readAsStringAsync(uri, { ...opts, ...JSON.parse(data) });
-  }
   if (action === "assetSize") return String(new File(path(key)).size);
   if (action === "missing") {
     const keys: string[] = JSON.parse(data);

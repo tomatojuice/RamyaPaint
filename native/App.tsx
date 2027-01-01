@@ -1,4 +1,11 @@
-import { Alert, Linking } from "react-native";
+import {
+	Alert,
+	Linking,
+	View,
+	Image,
+	StyleSheet,
+	useWindowDimensions,
+} from "react-native";
 import { configured, handleCloud } from "./auth";
 import React, { useRef } from "react";
 import { WebView, WebViewMessageEvent } from "react-native-webview";
@@ -11,6 +18,14 @@ const settingsFile = fs.documentDirectory + "language.txt";
 export default function App() {
 	const ref = useRef<WebView>(null),
 		queue = useRef(Promise.resolve());
+	const { width, height } = useWindowDimensions();
+	const [loading, setLoading] = React.useState(true);
+	const splashSize = Math.min(560, Math.min(width, height) * 0.8);
+	React.useEffect(() => {
+		if (!loading) return;
+		const timer = setTimeout(() => setLoading(false), 8000);
+		return () => clearTimeout(timer);
+	}, [loading]);
 	const system = useLocales()[0]?.languageTag || "en";
 	const latest = useRef(system);
 	latest.current = system;
@@ -49,9 +64,13 @@ export default function App() {
 		);
 	}
 	React.useEffect(syncSystem, [system]);
-	if (!source) return null;
+
 	function receive(e: WebViewMessageEvent) {
 		const task = JSON.parse(e.nativeEvent.data);
+		if (task.action === "editorReady") {
+			setLoading(false);
+			return;
+		}
 		if (task.action === "support") {
 			if (
 				typeof task.key !== "string" ||
@@ -98,19 +117,41 @@ export default function App() {
 	}
 	return (
 		<SafeAreaProvider>
-			<SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
-				<WebView
-					ref={ref}
-					source={source}
-					onLoadEnd={syncSystem}
-					onMessage={receive}
-					originWhitelist={["*"]}
-					onShouldStartLoadWithRequest={(e) => e.url === "about:blank"}
-					scrollEnabled={false}
-					bounces={false}
-					javaScriptCanOpenWindowsAutomatically={false}
-					allowFileAccess={false}
-				/>
+			<SafeAreaView
+				style={{ flex: 1, backgroundColor: loading ? "#FFF5F8" : "#fff" }}
+			>
+				{source && (
+					<WebView
+						ref={ref}
+						source={source}
+						onLoadEnd={syncSystem}
+						onMessage={receive}
+						originWhitelist={["*"]}
+						onShouldStartLoadWithRequest={(e) => e.url === "about:blank"}
+						scrollEnabled={false}
+						bounces={false}
+						javaScriptCanOpenWindowsAutomatically={false}
+						allowFileAccess={false}
+					/>
+				)}
+				{loading && (
+					<View
+						style={[
+							StyleSheet.absoluteFillObject,
+							{
+								backgroundColor: "#FFF5F8",
+								alignItems: "center",
+								justifyContent: "center",
+							},
+						]}
+					>
+						<Image
+							source={require("./assets/splash-icon.png")}
+							resizeMode="contain"
+							style={{ width: splashSize, height: splashSize }}
+						/>
+					</View>
+				)}
 			</SafeAreaView>
 		</SafeAreaProvider>
 	);

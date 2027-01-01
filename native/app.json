@@ -15,7 +15,11 @@
       "package": "com.ratolab.ramyapaint",
       "permissions": [
         "CAMERA"
-      ]
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/paint-adaptive.png",
+        "backgroundColor": "#FFF5F8"
+      }
     },
     "plugins": [
       [
@@ -49,11 +53,20 @@
         "expo-splash-screen",
         {
           "image": "./assets/splash-icon.png",
-          "imageWidth": 200,
+          "imageWidth": 276,
           "resizeMode": "contain",
           "backgroundColor": "#FFF5F8"
         }
-      ]
+      ],
+      [
+        "expo-image-picker",
+        {
+          "microphonePermission": false,
+          "photosPermission": "Add a selected photo to your drawing.",
+          "cameraPermission": "Take a photo to add to your drawing."
+        }
+      ],
+      "./withOptionalCamera.js"
     ],
     "locales": {
       "ja": {
@@ -105,6 +118,7 @@
         }
       }
     },
-    "icon": "./assets/icon.png"
+    "icon": "./assets/icon.png",
+    "orientation": "default"
   }
 }

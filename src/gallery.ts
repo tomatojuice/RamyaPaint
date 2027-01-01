@@ -124,8 +124,24 @@ async function gallery() {
   });
   click("open", async () => {
     if (native) {
-      const data = await bridge("open");
-      if (data) await restore(await readBinary("selected", Number(data)));
+      const button = field("open");
+      button.disabled = true;
+      try {
+        const data = await bridge("open");
+        if (data) await restore(await readBinary("selected", Number(data)));
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        const label = ["作品ファイルを選んでください","非対応の作品形式・容量です"].includes(message)
+          ? message : "ファイルエラー";
+        if (button.isConnected && modal.open) {
+          const notice = modal.querySelector('[role="alert"]') || modal.appendChild(document.createElement("p"));
+          notice.setAttribute("role","alert");
+          notice.textContent = tr(label);
+          button.closest(".bar")?.after(notice);
+        } else toast(label);
+      } finally {
+        button.disabled = false;
+      }
     } else field("file").click();
   });
 }

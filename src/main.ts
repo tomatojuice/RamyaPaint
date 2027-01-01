@@ -1,7 +1,7 @@
 import { tr } from "./i18n";
 import { demo, uid, page, Work } from "./model";
 import { activate, prepare } from "./paint";
-import { io } from "./store";
+import { io, native } from "./store";
 import { $, click, dialog, modal, toast } from "./ui";
 import { w, pi, cursor, p, selectWork, selectPage } from "./session";
 import { save, dirty, saveMenu, pending, resetSave, status } from "./autosave";
@@ -170,4 +170,5 @@ initGallery(load);
 document.body.inert = true;
 init().finally(() => {
   document.body.inert = false;
+  if (native) requestAnimationFrame(() => native.postMessage(JSON.stringify({ action: "editorReady" })));
 });

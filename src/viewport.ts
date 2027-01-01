@@ -19,11 +19,14 @@ function transform() {
 export function fit() {
   if (!w) return;
   dx = dy = 0;
-  const pad = stage.clientWidth < 620 ? 24 : 76;
+  if (!stage.clientWidth || !stage.clientHeight) return;
+  const pad = stage.clientWidth < 620 ? 24 : 48;
+  const verticalPad = stage.clientHeight < 400 ? 52 : 114;
   zoom = Math.max(
     0.01,
-    Math.min((stage.clientWidth - pad) / w.w, (stage.clientHeight - 114) / w.h),
+    Math.min((stage.clientWidth - pad) / w.w, (stage.clientHeight - verticalPad) / w.h),
   );
+  if (stage.clientHeight < 400) dy = -18;
   transform();
 }
 new ResizeObserver(fit).observe(stage);
