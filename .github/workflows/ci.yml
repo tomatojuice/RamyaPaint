@@ -27,12 +27,13 @@ jobs:
           ALLOWED_UIDS: nobody
         run: |
           set -eu
+          docker compose build paint
           mkdir -m 700 uploads
           sudo chown 1000:1000 uploads
           echo '{}' > firebase-admin.json
           chmod 644 firebase-admin.json
           trap 'docker compose logs --tail 40; docker compose down -v' EXIT
-          docker compose up --build -d
+          docker compose up --no-build -d
           curl --retry 15 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:3180/ -o /dev/null
           curl -fsSI http://127.0.0.1:3180/sw.js | grep -i "Cache-Control: no-cache"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3180/backup)" = 401
