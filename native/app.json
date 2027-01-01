@@ -44,6 +44,15 @@
             ]
           }
         }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFF5F8"
+        }
       ]
     ],
     "locales": {
@@ -95,6 +104,7 @@
           "NSPhotoLibraryUsageDescription": "Добавьте выбранное фото в рисунок."
         }
       }
-    }
+    },
+    "icon": "./assets/icon.png"
   }
 }
