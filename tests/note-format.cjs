@@ -1,3 +1,4 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test");
 const assert = require("node:assert/strict");
 const { pathToFileURL } = require("node:url");
@@ -15,6 +16,7 @@ const { pathToFileURL } = require("node:url");
 			});
 			p.setDefaultTimeout(5000);
 			await p.goto(pathToFileURL("standalone/RamyaPaint.html").href);
+			await openEditor(p);
 			await p.click("#notes");
 			const editor = p.locator(".tiptap");
 			await editor.fill("これもテストよ");

@@ -1,12 +1,12 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test"),
   assert = require("node:assert/strict"),
   http = require("node:http"),
   fs = require("node:fs");
 (async () => {
   const server = http.createServer((req, res) => {
-    const path =
-      new URL(req.url, "http://localhost").pathname.slice(1) || "index.html";
-    if (!/^[\w.-]+$/.test(path) || !fs.existsSync("dist/" + path)) {
+    const path = new URL(req.url, "http://localhost").pathname.slice(1).replace(/^(?:([a-z]{2}(?:-[A-Z]{2})?\/))?$/, "$1index.html");
+    if (!/^(?:[a-z]{2}(?:-[A-Z]{2})?\/)?[\w-]+\.[\w-]+$/.test(path) || !fs.existsSync("dist/" + path)) {
       res.writeHead(404);
       res.end();
       return;
@@ -37,6 +37,7 @@ const { chromium } = require("@playwright/test"),
     ctx.on("page", (p) => p.on("pageerror", (e) => console.error(e)));
     let p = await ctx.newPage();
     await p.goto(url);
+    await openEditor(p);
     await p.click("#help");
     await p.waitForFunction(() =>
       document.querySelector("#offlineState").textContent.includes("準備完了"),
@@ -51,7 +52,11 @@ const { chromium } = require("@playwright/test"),
     assert.deepEqual(
       paths.sort(),
       [
-        "/index.html",
+        "/",
+        ...["ja","en","zh-CN","ko","es","pt-BR","hi","ru"].flatMap(code=>["/"+code+"/","/"+code+"/help.html"]),
+        "/home.css",
+        "/seo.css",
+        "/seo.js",
         "/help.html",
         "/app.js",
         "/help.js",
@@ -76,6 +81,7 @@ const { chromium } = require("@playwright/test"),
     server.close();
     p = await ctx.newPage();
     await p.goto(url);
+    await openEditor(p);
     await p.waitForSelector(".row", { state: "attached" });
     await p.screenshot({ path: "test-mobile.png" });
     await p.click("#notes");
@@ -90,6 +96,7 @@ const { chromium } = require("@playwright/test"),
     );
     const image = await p.locator("#art").evaluate((c) => c.toDataURL());
     await p.reload();
+    await openEditor(p);
     await p.waitForSelector(".row", { state: "attached" });
     assert(image === (await p.locator("#art").evaluate((c) => c.toDataURL())));
     await p.click("#notes");

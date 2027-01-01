@@ -1,3 +1,4 @@
+import openEditor from "./open-editor.cjs";
 import { chromium } from "@playwright/test";
 import { build } from "esbuild";
 import { readFileSync } from "node:fs";
@@ -97,6 +98,7 @@ try {
 		await r.abort();
 	});
 	await p.goto("https://paint.test/");
+	await openEditor(p);
 	const click = (id) => p.click("#" + id);
 	const submit = () => p.click("#accountForm button[type=submit]");
 	await click("cloud");
@@ -145,15 +147,19 @@ try {
 		embedded.replace(
 			"<head>",
 			`<head><script>
- window.paintAccount=true;
+ let currentWork; window.paintAccount=true;
  window.ReactNativeWebView={postMessage(raw){
  const q=JSON.parse(raw);
  if (q.action==="account")window.reply(q.id,JSON.stringify({email:q.key==="login"?"demo@example.org":"",verified:true,google:true}));
  else if(q.action==="backup")window.reply(q.id,JSON.stringify({status:200,data:btoa('{"rows":[],"used":0}')}));
- else window.reply(q.id,q.action==="list"?"[]":null);
+ else if(q.action==="put"){currentWork=JSON.parse(q.data).doc.meta;window.reply(q.id,null);}
+ else if(q.action==="all")window.reply(q.id,JSON.stringify(currentWork?[currentWork]:[]));
+ else if(q.action==="missing")window.reply(q.id,"[]");
+ else if(q.id)window.reply(q.id,null);
  }}</script>`,
 		),
 	);
+	await openEditor(m);
 	await m.click("#cloud");
 	await m.fill("#accountEmail", email);
 	await m.fill("#accountPass", pw);

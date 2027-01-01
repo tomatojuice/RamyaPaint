@@ -1,3 +1,4 @@
+import openEditor from "./open-editor.cjs";
 import { chromium } from "@playwright/test";
 import { build } from "esbuild";
 import assert from "node:assert/strict";
@@ -69,6 +70,7 @@ try {
     });
   });
   await page.goto("https://paint.test/");
+  await openEditor(page);
   await page.waitForFunction(
     () => document.querySelector("#saved").textContent === "端末に保存済み",
   );
@@ -91,7 +93,7 @@ try {
   await page.waitForSelector("dialog[open] #upload");
   assert.equal(deletes, 2);
   assert.equal(gets, 3);
-  for (const id of ["close", "home", "del0", "ok"]) await page.click("#" + id);
+  for (const id of ["close", "home", "rpAll", "del0", "ok"]) await page.click("#" + id);
   await page.waitForSelector("dialog[open] #go0");
   assert.equal(await page.locator("#shelf b").count(), 1);
   console.log(

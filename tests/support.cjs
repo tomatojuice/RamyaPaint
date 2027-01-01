@@ -1,3 +1,4 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test");
 const { pathToFileURL } = require("node:url");
 const assert = require("node:assert/strict");
@@ -10,6 +11,7 @@ const assert = require("node:assert/strict");
 		const p = await browser.newPage({ locale: "ja-JP", hasTouch: true });
 		p.setDefaultTimeout(5000);
 		await p.goto(pathToFileURL("standalone/RamyaPaint.html").href);
+		await openEditor(p);
 		await p.waitForSelector("#title b");
 		await p.evaluate(() => {
 			document.querySelector("#cloud").hidden = false;

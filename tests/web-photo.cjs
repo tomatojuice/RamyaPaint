@@ -1,12 +1,12 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test"),
   assert = require("node:assert/strict"),
   http = require("node:http"),
   fs = require("node:fs");
 (async () => {
   const server = http.createServer((req, res) => {
-    const path =
-      new URL(req.url, "http://localhost").pathname.slice(1) || "index.html";
-    if (!/^[\w.-]+$/.test(path) || !fs.existsSync("dist/" + path)) {
+    const path = new URL(req.url, "http://localhost").pathname.slice(1).replace(/^(?:([a-z]{2}(?:-[A-Z]{2})?\/))?$/, "$1index.html");
+    if (!/^(?:[a-z]{2}(?:-[A-Z]{2})?\/)?[\w-]+\.[\w-]+$/.test(path) || !fs.existsSync("dist/" + path)) {
       res.writeHead(404);
       res.end();
       return;
@@ -38,6 +38,7 @@ const { chromium } = require("@playwright/test"),
     const errors = [];
     p.on("pageerror", (e) => errors.push(String(e)));
     await p.goto(url);
+    await openEditor(p);
     await p.waitForSelector("#eye4");
     const src = await p.evaluate(() => {
       const c = document.createElement("canvas");
@@ -137,6 +138,7 @@ const { chromium } = require("@playwright/test"),
     await click("project");
     const file = await dl;
     await click("home");
+    await click("rpAll");
     await p.setInputFiles("#file", await file.path());
     await p.waitForSelector("dialog", { state: "hidden" });
     await p.waitForSelector("#brush.active");

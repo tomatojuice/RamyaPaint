@@ -1,3 +1,4 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test");
 const assert = require("node:assert/strict");
 const { pathToFileURL } = require("node:url");
@@ -22,6 +23,7 @@ const { pathToFileURL } = require("node:url");
       await p.waitForSelector("#languageMenu", { state: "detached" });
     }
     await p.goto(pathToFileURL("standalone/RamyaPaint.html").href);
+    await openEditor(p);
     await p.waitForSelector(".row", { state: "attached" });
     assert.equal(await lang(), "en");
     await p.click("#notes");
@@ -55,6 +57,7 @@ const { pathToFileURL } = require("node:url");
     await p.click("#notes");
     assert((await p.innerText(".tiptap")).includes("ノート 写真 नमस्ते"));
     await p.reload();
+    await openEditor(p);
     await p.waitForSelector(".row", { state: "attached" });
     assert.equal(await lang(), "hi");
     await select("auto");

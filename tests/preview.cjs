@@ -1,3 +1,4 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test"),
   assert = require("node:assert/strict"),
   path = require("node:path");
@@ -22,6 +23,7 @@ const { chromium } = require("@playwright/test"),
         console.log(e.message);
       });
       await p.goto("file://" + path.resolve("standalone/RamyaPaint.html"));
+      await openEditor(p);
       const el = (id) => p.locator("#" + id),
         click = (id) => el(id).click();
       await el("eye4").waitFor({ state: "attached" });

@@ -1,3 +1,4 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test");
 const { zipSync, unzipSync, strToU8, strFromU8 } = require("fflate");
 const fs = require("node:fs"),
@@ -25,6 +26,7 @@ const { pathToFileURL } = require("node:url");
       };
     });
     await p.goto(pathToFileURL("standalone/RamyaPaint.html").href);
+    await openEditor(p);
     const click = async (id) => {
       await p.click("#" + id);
       await p.waitForFunction(() => !document.body.inert);
@@ -71,6 +73,7 @@ const { pathToFileURL } = require("node:url");
     files["document.json"] = strToU8(JSON.stringify(data));
     files["notes.json"] = strToU8(JSON.stringify(notes));
     await click("home");
+    await click("rpAll");
     await p.evaluate(() => (window.countPhotos = 0));
     await p.setInputFiles("#file", {
       name: "old.rpaint",

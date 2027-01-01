@@ -1,3 +1,4 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test"),
   path = require("path"),
   assert = require("node:assert");
@@ -12,6 +13,7 @@ const { chromium } = require("@playwright/test"),
     p.on("pageerror", (err) => console.error(err));
     p.on("console", (m) => console.log(m.text().slice(0, 140)));
     await p.goto("file://" + path.resolve("standalone/RamyaPaint.html"));
+    await openEditor(p);
     await p.waitForTimeout(850);
     await p.screenshot({ path: "test-shot.png" });
     console.log(await p.locator("#saved").innerText());
@@ -34,6 +36,7 @@ const { chromium } = require("@playwright/test"),
     await p.waitForSelector("figure img[src]");
     await p.waitForTimeout(850);
     await p.reload();
+    await openEditor(p);
     await p.waitForSelector(".row");
     assert((await snapshot()) === drawn);
     await click("notes");
@@ -60,12 +63,14 @@ const { chromium } = require("@playwright/test"),
       console.log(file.suggestedFilename());
       if (id === "project") {
         await click("home");
+        await click("rpAll");
         await p.locator("#file").setInputFiles(await file.path());
         await p.waitForSelector("dialog", { state: "hidden" });
         await p.waitForSelector("#eye7");
       }
     }
     await click("home");
+    await click("rpAll");
     await click("new");
     await p.fill("#name", "動作確認");
     await click("ok");

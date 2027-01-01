@@ -1,3 +1,4 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test"),
 	assert = require("node:assert/strict"),
 	fs = require("node:fs");
@@ -30,6 +31,7 @@ const { chromium } = require("@playwright/test"),
 			ctx.fillStyle = "red";
 			ctx.fillRect(0, 0, 80, 80);
 			const bytes = atob(c.toDataURL().split(",")[1]) + "\0".repeat(400000);
+			let currentWork;
 			window.calls = [];
 			window.mode = "ok";
 			window.ReactNativeWebView = {
@@ -38,7 +40,9 @@ const { chromium } = require("@playwright/test"),
 					calls.push(action + ":" + key);
 					let value = null,
 						error = null;
-					if (action === "all" || action === "missing") value = "[]";
+					if (action === "put") currentWork = JSON.parse(data).doc.meta;
+     if (action === "all") value = JSON.stringify(currentWork ? [currentWork] : []);
+     if (action === "missing") value = "[]";
 					if (action === "pickPhoto") {
 						if (mode === "ok")
 							value = JSON.stringify({ type: "image/png", size: bytes.length });
@@ -71,6 +75,7 @@ const { chromium } = require("@playwright/test"),
 		await page.waitForFunction(() =>
 			calls.some((x) => x.startsWith("editorReady:")),
 		);
+		await openEditor(page);
 		const count = () => page.locator("#rows .row").count(),
 			start = await count();
 		assert(start > 0);
@@ -114,14 +119,17 @@ const { chromium } = require("@playwright/test"),
 			assert.equal(await count(), start + 10);
 		}
 		await page.click("#home");
+		await page.click("#rpAll");
 		await page.click("#open");
 		await page.locator("dialog [role=alert]").waitFor();
 		await page.click("#close");
+		await openEditor(page);
 		await page.click("#export");
 		await page.click("#project");
 		await page.waitForFunction(() => window.done);
 		await page.evaluate(() => (window.mode = "restore"));
 		await page.click("#home");
+		await page.click("#rpAll");
 		await page.click("#open");
 		await page.waitForFunction(() => !document.querySelector("dialog").open);
 		assert.equal(await count(), start + 10);

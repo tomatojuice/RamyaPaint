@@ -1,3 +1,4 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test"),
   assert = require("node:assert/strict"),
   path = require("node:path");
@@ -22,6 +23,7 @@ const { chromium } = require("@playwright/test"),
       });
       p.setDefaultTimeout(4000);
       await p.goto("file://" + path.resolve("standalone/RamyaPaint.html"));
+      await openEditor(p);
       const el = (id) => p.locator("#" + id),
         attached = { state: "attached" };
       await el("eye4").waitFor(attached);
@@ -111,6 +113,7 @@ const { chromium } = require("@playwright/test"),
         await click("project");
         const file = await dl;
         await click("home");
+        await click("rpAll");
         await el("file").setInputFiles(await file.path());
         await p.waitForSelector("dialog", { state: "hidden" });
         await p.waitForFunction(() =>

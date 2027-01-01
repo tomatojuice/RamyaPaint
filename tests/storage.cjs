@@ -1,3 +1,4 @@
+const openEditor = require("./open-editor.cjs");
 const { chromium } = require("@playwright/test");
 const assert = require("node:assert/strict"),
   path = require("node:path"),
@@ -20,6 +21,7 @@ const { unzipSync, strFromU8 } = require("fflate");
       p.setDefaultTimeout(9000);
       p.on("pageerror", console.error);
       await p.goto(url);
+      await openEditor(p);
       await p.waitForFunction(
         () => document.querySelector("#saved")?.textContent === "端末に保存済み",
       );
@@ -80,6 +82,7 @@ const { unzipSync, strFromU8 } = require("fflate");
       document.querySelector("#noteSave").textContent.includes("保存済み"),
     );
     await b.reload();
+    await openEditor(b);
     await b.click("#notes");
     await b.waitForSelector(".tiptap");
     assert((await b.innerText(".tiptap")).includes("タブを離れる前"));
