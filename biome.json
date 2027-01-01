@@ -1,0 +1,20 @@
+{
+  "linter": {
+    "rules": {
+      "preset": "none",
+      "correctness": {
+        "noUnreachable": "error",
+        "noInvalidConstructorSuper": "error",
+        "noConstAssign": "error",
+        "noUnusedImports": "error",
+        "noUnusedVariables": "warn"
+      },
+      "suspicious": {
+        "noDuplicateObjectKeys": "error",
+        "noDoubleEquals": "off",
+        "noAsyncPromiseExecutor": "error",
+        "noFallthroughSwitchClause": "error"
+      }
+    }
+  }
+}

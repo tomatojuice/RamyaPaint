@@ -1,0 +1,259 @@
+dialog {
+  border: 0;
+  box-shadow: 0 24px 100px #30213933;
+  border-radius: 20px;
+  padding: 20px;
+  width: min(410px, 93vw);
+  color: inherit;
+  max-height: 87dvh;
+}
+dialog::backdrop {
+  background: #1e172a55;
+}
+dialog h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+dialog input:not([type="range"], [type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #dedbe5;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 6px 0;
+  user-select: text;
+}
+.bar {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.bar > * {
+  flex: 1;
+}
+.bar label {
+  display: block;
+  min-width: 100px;
+}
+.primary {
+  width: 100%;
+  margin: 16px 0 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.grid button,
+.exports button {
+  width: 100%;
+  height: auto;
+  flex-direction: column;
+  padding: 10px;
+  font-size: 13px;
+}
+.grid canvas,
+.grid img,
+.grid b {
+  max-width: 100%;
+}
+.grid img {
+  height: 86px;
+  object-fit: contain;
+}
+.grid > div {
+  position: relative;
+}
+.grid button[id^="del"] {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 30px;
+  padding: 6px;
+}
+.exports button {
+  align-items: flex-start;
+  margin: 6px 0;
+  padding: 14px;
+}
+#msg:not(:empty) {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #282336;
+  color: white;
+  padding: 12px;
+  border-radius: 14px;
+  z-index: 10;
+  pointer-events: none;
+}
+dialog #error {
+  color: var(--pink);
+}
+#saved,
+#noteSave {
+  font-size: 12px;
+  color: #506b64;
+  background: #ecf7f1;
+  padding: 0 9px;
+  height: 30px;
+}
+#saved.failed,
+#noteSave.failed {
+  background: #ffe6e8;
+  color: #ad1437;
+}
+#storageInfo {
+  line-height: 1.65;
+  font-size: 13px;
+  padding: 4px 6px;
+}
+#storageInfo b {
+  color: #b12958;
+}
+#backup {
+  background: #ffedf3;
+  color: #b12958;
+}
+
+/* Keep the entire composition visible while the user edits one layer. */
+dialog:has(.previewArea) {
+  position: fixed;
+  inset: var(--visible-top, 0) 0 auto;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--visible-height, 100dvh);
+  max-height: none;
+  padding: 0;
+  border-radius: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(336px, 41vw);
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+dialog:not([open]):has(.previewArea) {
+  display: none;
+}
+.previewArea {
+  grid-area: 1/1/3/2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f1f6;
+  padding: 16px;
+  min-width: 0;
+  min-height: 0;
+}
+#liveCanvas {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  background: repeating-conic-gradient(#e4e3ec 0 25%, white 0 50%) 0/20px 20px;
+  box-shadow: 0 8px 26px #2921391f;
+}
+dialog:has(.previewArea) h2 {
+  grid-area: 1/2;
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-bottom: 1px solid var(--line);
+}
+dialog:has(.previewArea) #ok {
+  width: auto;
+  margin: 0;
+}
+.previewFields {
+  grid-area: 2/2;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 18px max(14px, env(safe-area-inset-bottom));
+}
+.previewFields label {
+  margin-top: 8px;
+}
+.previewFields textarea {
+  resize: vertical;
+  min-height: 48px;
+  font-size: 16px;
+}
+.previewFields #textColor {
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.previewFields input[type="range"] {
+  height: 20px;
+}
+.previewFields .textSettings {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.textSettings label:first-child {
+  flex: 1;
+}
+@media (max-width: 760px) and (orientation: portrait), (max-width: 540px) {
+  dialog:has(.previewArea) {
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  .previewArea {
+    grid-area: 1/1;
+    padding: 10px;
+  }
+  dialog:has(.previewArea) h2 {
+    grid-area: 2/1;
+    padding: 6px 14px;
+    border-radius: 16px 16px 0 0;
+  }
+  .previewFields {
+    grid-area: 3/1;
+    max-height: calc(var(--visible-height, 100dvh) * 0.43);
+    padding-top: 4px;
+  }
+  .previewFields textarea {
+    height: 60px;
+    margin: 0;
+  }
+  .previewFields label {
+    margin-top: 3px;
+  }
+  .previewFields input[type="range"] {
+    margin: 4px 0;
+  }
+}
+
+#textColor::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.previewFields #name {
+  font-size: 16px;
+}
+
+dialog [role="alert"] {
+  color: #ac1742;
+  overflow-wrap: anywhere;
+}
+dialog button[aria-busy="true"] {
+  cursor: progress;
+}
+
+#accountBox { overflow-wrap:anywhere; }
+#accountBox small {display:block;margin:-8px 0 18px;color:#73677c}
+#accountBox label {font-size:13px;font-weight:600;margin-top:10px}
+#accountBox input {font-size:16px}
+#accountBox button {width:100%;min-height:42px;height:auto;margin:6px 0 0;white-space:normal;padding:9px}
+#accountBox button:not(.primary) {color:#a72252}
+#accountBox .googleLogin {border:1px solid #ddd8e3;margin-bottom:10px;color:#383344!important}
+#authStatus {margin-top:8px;color:#a72252}
+#accountBox input:focus-visible {outline:2px solid #dc457c}
+.identityLine {display:flex;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+.identityLine button {flex-shrink:0;color:#a72252}
+dialog progress {accent-color:var(--pink);width:100%}
+#cloud {color:#ae2254;background:#fff0f5}

@@ -1,0 +1,73 @@
+const { chromium } = require("@playwright/test");
+const { pathToFileURL } = require("node:url");
+const assert = require("node:assert/strict");
+(async () => {
+	const browser = await chromium.launch({
+		executablePath: process.env.CHROME,
+		args: ["--no-sandbox", "--disable-gpu"],
+	});
+	try {
+		const p = await browser.newPage({ locale: "ja-JP", hasTouch: true });
+		p.setDefaultTimeout(5000);
+		await p.goto(pathToFileURL("standalone/RamyaPaint.html").href);
+		await p.waitForSelector("#title b");
+		await p.evaluate(() => {
+			document.querySelector("#cloud").hidden = false;
+			document.querySelector("#title b").textContent = "新しい作品";
+		});
+		for (const width of [320, 360, 390, 412, 480]) {
+			await p.setViewportSize({ width, height: 800 });
+			const sizes = await p.evaluate(() =>
+				["header", "#title b", "nav"].map((s) => {
+					const el = document.querySelector(s);
+					return [el.clientWidth, el.scrollWidth];
+				}),
+			);
+			console.log(width, sizes);
+			assert(sizes[0][1] <= width && sizes[2][1] <= width);
+		}
+		await p.click("#help");
+		const links = p.locator("dialog .paintSupport a");
+		assert.equal(await links.count(), 2);
+		await p.evaluate(() => {
+			window.calls = [];
+			window.ReactNativeWebView = {
+				postMessage: (m) => window.calls.push(JSON.parse(m)),
+			};
+		});
+		for (const [i, key] of [
+			"PRIVACY_POLICY.html",
+			"delete-account.html",
+		].entries()) {
+			assert.equal(
+				await links.nth(i).getAttribute("href"),
+				"https://tomatojuice.github.io/RamyaPaint/" + key,
+			);
+			await links.nth(i).click();
+			assert.deepEqual(await p.evaluate(() => window.calls.pop()), {
+				action: "support",
+				key,
+			});
+		}
+		await p.setViewportSize({ width: 320, height: 680 });
+		for (const file of ["index", "PRIVACY_POLICY", "delete-account"]) {
+			await p.goto(pathToFileURL("docs/" + file + ".html").href);
+			assert(
+				await p.evaluate(
+					() => document.documentElement.scrollWidth <= innerWidth,
+				),
+			);
+		}
+		const mails = await p
+			.locator('a[href^="mailto:"]')
+			.evaluateAll((a) => a.map((x) => x.href));
+		assert.equal(mails.length, 2);
+		for (const m of mails) {
+			assert.equal(new URL(m).pathname, "ratolab@proton.me");
+			assert(new URL(m).searchParams.get("subject").includes("削除"));
+		}
+		console.log("Support links OK");
+	} finally {
+		await browser.close();
+	}
+})();

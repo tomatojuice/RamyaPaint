@@ -1,0 +1,100 @@
+{
+  "expo": {
+    "name": "RamyaPaint",
+    "slug": "ramya-paint",
+    "version": "1.0.0",
+    "ios": {
+      "bundleIdentifier": "com.ratolab.ramyapaint",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Take a photo to add to your drawing.",
+        "NSPhotoLibraryUsageDescription": "Add a selected photo to your drawing."
+      }
+    },
+    "android": {
+      "package": "com.ratolab.ramyapaint",
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": [
+              "en",
+              "ja",
+              "zh-Hans",
+              "ko",
+              "es",
+              "pt-BR",
+              "hi",
+              "ru"
+            ],
+            "android": [
+              "en",
+              "ja",
+              "zh-CN",
+              "ko",
+              "es",
+              "pt-BR",
+              "hi",
+              "ru"
+            ]
+          }
+        }
+      ]
+    ],
+    "locales": {
+      "ja": {
+        "ios": {
+          "NSCameraUsageDescription": "撮影した写真を絵に追加します。",
+          "NSPhotoLibraryUsageDescription": "選んだ写真を絵に追加します。"
+        }
+      },
+      "en": {
+        "ios": {
+          "NSCameraUsageDescription": "Take a photo to add to your drawing.",
+          "NSPhotoLibraryUsageDescription": "Add a selected photo to your drawing."
+        }
+      },
+      "zh-Hans": {
+        "ios": {
+          "NSCameraUsageDescription": "拍照并添加到画布。",
+          "NSPhotoLibraryUsageDescription": "将所选照片添加到画布。"
+        }
+      },
+      "ko": {
+        "ios": {
+          "NSCameraUsageDescription": "촬영한 사진을 그림에 추가합니다.",
+          "NSPhotoLibraryUsageDescription": "선택한 사진을 그림에 추가합니다."
+        }
+      },
+      "es": {
+        "ios": {
+          "NSCameraUsageDescription": "Toma una foto para añadirla al dibujo.",
+          "NSPhotoLibraryUsageDescription": "Añade la foto seleccionada al dibujo."
+        }
+      },
+      "pt-BR": {
+        "ios": {
+          "NSCameraUsageDescription": "Tire uma foto para adicionar ao desenho.",
+          "NSPhotoLibraryUsageDescription": "Adicione a foto escolhida ao desenho."
+        }
+      },
+      "hi": {
+        "ios": {
+          "NSCameraUsageDescription": "चित्र में जोड़ने के लिए फ़ोटो लें।",
+          "NSPhotoLibraryUsageDescription": "चुनी हुई फ़ोटो चित्र में जोड़ें।"
+        }
+      },
+      "ru": {
+        "ios": {
+          "NSCameraUsageDescription": "Сделайте фото для добавления в рисунок.",
+          "NSPhotoLibraryUsageDescription": "Добавьте выбранное фото в рисунок."
+        }
+      }
+    }
+  }
+}

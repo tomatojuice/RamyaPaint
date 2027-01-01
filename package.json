@@ -1,0 +1,37 @@
+{
+  "name": "ramyapaint",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/preview.cjs && node tests/web-photo.cjs && node tests/photo.cjs && node tests/layout.cjs && node tests/run.cjs && node tests/storage.cjs && node tests/offline.cjs && node tests/i18n.cjs && node tests/dialog.mjs && node tests/pages.cjs && node tests/history.mjs && node tests/account.mjs && node tests/note-format.cjs",
+    "build": "tsc && node build.mjs",
+    "test:cloud": "npm --prefix server test && node tests/cloud.mjs",
+    "lint": "biome lint src/*.ts server/*.mjs build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-placeholder": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "fflate": "^0.8.4",
+    "firebase": "^13.5.1",
+    "i18next": "^27.2.17",
+    "lucide": "^1.96.0",
+    "perfect-freehand": "^1.2.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

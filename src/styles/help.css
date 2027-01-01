@@ -1,0 +1,119 @@
+.help-page {
+  max-width: 680px;
+  padding: 0 18px 40px;
+  margin: auto;
+  color: #332b41;
+}
+.help-page a {
+  color: #b0275a;
+}
+.guide {
+  font:
+    14px/1.7 system-ui,
+    sans-serif;
+  color: #302d40;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.guideIntro {
+  padding: 15px 18px;
+  background: linear-gradient(120deg, #fff0f4, #f5f1ff);
+  border-radius: 15px;
+}
+.guideIntro b {
+  font-size: 16px;
+  color: #a9315a;
+}
+.guide p {
+  margin: 6px 0;
+}
+.guide ol {
+  margin: 6px 0 0;
+  padding-left: 1.6em;
+}
+.guide li::marker {
+  color: #b33560;
+  font-weight: bold;
+}
+.guide input[type="search"] {
+  background: white;
+  border-radius: 10px;
+  padding: 11px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid #dedbe5;
+  margin: 14px 0 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.guide details {
+  border-bottom: 1px solid #ebe7ef;
+  padding: 0 3px;
+}
+.guide summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 13px 0;
+}
+.guide summary::marker,
+.guide details[open] summary {
+  color: #bd365e;
+}
+.guide details p:last-child {
+  padding-bottom: 13px;
+}
+.guide details[hidden] {
+  display: none;
+}
+#help {
+  color: #746681;
+  position: relative;
+}
+#help.offline::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 4px;
+  background: #db842d;
+  border: 2px solid white;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+dialog:has(.guide) {
+  width: min(560px, 94vw);
+  overscroll-behavior: contain;
+  padding-top: 0;
+}
+dialog:has(.guide) h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  margin: 0;
+  padding: 12px 0 6px;
+}
+#offlineState {
+  font-size: 12px;
+  color: #4f665e;
+  margin: 0 0 12px;
+}
+
+.paintSupport {
+  display: grid;
+  border-top: 1px solid #ebe7ef;
+  margin-top: 14px;
+  padding: 6px 0;
+  text-align: left;
+}
+.paintSupport a {
+  color: #a72956;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 6px 4px;
+  font: 600 14px/1.5 system-ui, sans-serif;
+  text-underline-offset: 3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

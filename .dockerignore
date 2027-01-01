@@ -1,0 +1,11 @@
+**
+!package*.json
+!src/
+!src/**
+!build.mjs
+!tsconfig.json
+!server/
+!server/package*.json
+!server/index.mjs
+!server/storage.mjs
+!server/runtime.mjs

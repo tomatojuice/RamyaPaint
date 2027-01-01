@@ -1,0 +1,85 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+:root {
+  --pink: #e34375;
+  --line: #eceaf0;
+  --shadow: 0 3px 16px #29213f0d, 0 1px 3px #34253e0a;
+  color: #292837;
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    "Noto Sans CJK JP",
+    sans-serif;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+#languageMenu {
+  width: min(360px, 92vw);
+  max-height: 85dvh;
+  padding: 16px;
+  background: white;
+  color: inherit;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 15px 60px #24153033;
+}
+#languageMenu::backdrop {
+  background: #24153055;
+}
+#languageMenu h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 8px;
+  font-size: 18px;
+}
+#languageMenu button,
+.help-page #language {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  padding: 10px 14px;
+  min-height: 44px;
+  height: auto;
+  cursor: pointer;
+  text-align: start;
+  white-space: normal;
+}
+#languageMenu > button {
+  width: 100%;
+}
+#languageMenu button:hover {
+  background: #f6f5fa;
+}
+#languageMenu [aria-pressed="true"] {
+  background: #fff1f5;
+  color: #af204f;
+  font-weight: 600;
+}
+#languageMenu [aria-pressed="true"]::after {
+  content: "✓";
+  margin-left: 10px;
+}
+.help-page #language {
+  float: right;
+  color: var(--pink);
+}
+.help-page #language svg {
+  width: 22px;
+  height: 22px;
+}

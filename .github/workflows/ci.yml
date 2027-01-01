@@ -1,0 +1,38 @@
+name: RamyaPaint
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm ci --prefix server
+      - run: npm ci --prefix native
+      - run: npm run lint && npm run build
+      - run: cd native && ./node_modules/.bin/tsc --noEmit
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: node tests/support.cjs
+      - run: npm run test:cloud
+      - name: Docker and PostgreSQL smoke test (no Firebase credentials)
+        env:
+          PAINT_FIREBASE: '{"apiKey":"test","authDomain":"example.firebaseapp.com","projectId":"example","appId":"test"}'
+          DB_PASSWORD: ciOnlyLocalPostgres
+          ALLOWED_UIDS: nobody
+        run: |
+          set -eu
+          mkdir -m 700 uploads
+          sudo chown 1000:1000 uploads
+          echo '{}' > firebase-admin.json
+          chmod 644 firebase-admin.json
+          trap 'docker compose logs --tail 40; docker compose down -v' EXIT
+          docker compose up --build -d
+          curl --retry 15 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:3180/ -o /dev/null
+          curl -fsSI http://127.0.0.1:3180/sw.js | grep -i "Cache-Control: no-cache"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3180/backup)" = 401

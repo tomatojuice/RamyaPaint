@@ -1,0 +1,41 @@
+services:
+  paint:
+    stop_grace_period: 30s
+    build:
+      context: .
+      args:
+        PAINT_AUTH_DOMAIN: ${PAINT_AUTH_DOMAIN:-}
+        PAINT_FIREBASE: ${PAINT_FIREBASE:?web config required}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3180:3180"
+    environment:
+      ALLOWED_UIDS: ${ALLOWED_UIDS:?set allowed Firebase user IDs}
+      DATABASE_URL: postgres://paint:${DB_PASSWORD:?set DB_PASSWORD}@db:5432/paint
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase.json
+    volumes:
+      - ./firebase-admin.json:/run/secrets/firebase.json:ro
+      - type: bind
+        source: ./uploads
+        target: /paint/uploads
+        bind:
+          create_host_path: false
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: paint
+      POSTGRES_USER: paint
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U paint"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  data:
