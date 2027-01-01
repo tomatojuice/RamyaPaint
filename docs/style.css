@@ -16,3 +16,11 @@ ol{padding-left:1.5em}
 li+li{margin-top:10px}
 li::marker{color:#a12052;font-weight:bold}
 a:focus-visible{outline:3px solid #563dca;outline-offset:4px}
+
+.langs{display:flex;border:1px solid #eedbe4;border-radius:24px;padding:3px;background:#fff}
+.langs a{font-size:14px;font-weight:600;padding:7px 15px;border-radius:21px}
+.langs [aria-current]{color:#fff;background:#ab2051}
+.related{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px;padding:13px 0;margin:15px 0 21px;border-block:1px solid #efe6ed}
+main h2{border-left:4px solid #db4675;padding-left:12px}
+main strong{color:#8a2047}
+@media(max-width:400px){header{gap:8px;justify-content:center}header a{font-size:17px}.langs a{padding:7px 11px}main h2{font-size:18px}}

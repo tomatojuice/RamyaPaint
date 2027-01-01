@@ -54,8 +54,15 @@ export default function App() {
 		const task = JSON.parse(e.nativeEvent.data);
 		if (task.action === "support") {
 			if (
-				task.key !== "PRIVACY_POLICY.html" &&
-				task.key !== "delete-account.html"
+				typeof task.key !== "string" ||
+				![
+					"TERMS.html",
+					"PRIVACY_POLICY.html",
+					"delete-account.html",
+					"TERMS_en.html",
+					"PRIVACY_POLICY_en.html",
+					"delete-account_en.html",
+				].includes(task.key)
 			)
 				return;
 			const url = "https://tomatojuice.github.io/RamyaPaint/" + task.key;

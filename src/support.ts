@@ -1,23 +1,36 @@
 import { language } from "./i18n";
 
 const labels = {
-	ja: ["プライバシーポリシー", "アカウント削除の申請"],
-	en: ["Privacy policy", "Request account deletion"],
-	"zh-CN": ["隐私政策", "申请删除账户"],
-	ko: ["개인정보 처리방침", "계정 삭제 요청"],
-	es: ["Política de privacidad", "Solicitar la eliminación de la cuenta"],
-	"pt-BR": ["Política de privacidade", "Solicitar exclusão da conta"],
-	hi: ["गोपनीयता नीति", "खाता हटाने का अनुरोध"],
-	ru: ["Политика конфиденциальности", "Запросить удаление аккаунта"],
+	ja: ["利用規約", "プライバシーポリシー", "アカウント削除の申請"],
+	en: ["Terms of Service", "Privacy policy", "Request account deletion"],
+	"zh-CN": ["使用条款", "隐私政策", "申请删除账户"],
+	ko: ["이용약관", "개인정보 처리방침", "계정 삭제 요청"],
+	es: [
+		"Términos de servicio",
+		"Política de privacidad",
+		"Solicitar la eliminación de la cuenta",
+	],
+	"pt-BR": [
+		"Termos de uso",
+		"Política de privacidade",
+		"Solicitar exclusão da conta",
+	],
+	hi: ["सेवा की शर्तें", "गोपनीयता नीति", "खाता हटाने का अनुरोध"],
+	ru: [
+		"Условия использования",
+		"Политика конфиденциальности",
+		"Запросить удаление аккаунта",
+	],
 };
 
 export function addSupport(root: Element) {
 	const box = document.createElement("div");
 	box.className = "paintSupport";
-	for (const [index, file] of [
-		"PRIVACY_POLICY.html",
-		"delete-account.html",
-	].entries()) {
+	const files =
+		language === "ja"
+			? ["TERMS.html", "PRIVACY_POLICY.html", "delete-account.html"]
+			: ["TERMS_en.html", "PRIVACY_POLICY_en.html", "delete-account_en.html"];
+	for (const [index, file] of files.entries()) {
 		const link = document.createElement("a");
 		link.href = "https://tomatojuice.github.io/RamyaPaint/" + file;
 		link.target = "_blank";

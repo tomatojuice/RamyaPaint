@@ -28,7 +28,7 @@ const assert = require("node:assert/strict");
 		}
 		await p.click("#help");
 		const links = p.locator("dialog .paintSupport a");
-		assert.equal(await links.count(), 2);
+		assert.equal(await links.count(), 3);
 		await p.evaluate(() => {
 			window.calls = [];
 			window.ReactNativeWebView = {
@@ -36,6 +36,7 @@ const assert = require("node:assert/strict");
 			};
 		});
 		for (const [i, key] of [
+			"TERMS.html",
 			"PRIVACY_POLICY.html",
 			"delete-account.html",
 		].entries()) {
@@ -50,7 +51,7 @@ const assert = require("node:assert/strict");
 			});
 		}
 		await p.setViewportSize({ width: 320, height: 680 });
-		for (const file of ["index", "PRIVACY_POLICY", "delete-account"]) {
+		for (const file of ["index", "TERMS", "PRIVACY_POLICY", "delete-account"]) {
 			await p.goto(pathToFileURL("docs/" + file + ".html").href);
 			assert(
 				await p.evaluate(
@@ -65,6 +66,41 @@ const assert = require("node:assert/strict");
 		for (const m of mails) {
 			assert.equal(new URL(m).pathname, "ratolab@proton.me");
 			assert(new URL(m).searchParams.get("subject").includes("削除"));
+		}
+		for (const base of ["TERMS", "PRIVACY_POLICY", "delete-account"]) {
+			await p.goto(pathToFileURL("docs/" + base + ".html").href);
+			for (const lang of ["en", "ja"]) {
+				await p.locator('nav.langs a[lang="' + lang + '"]').click();
+				assert.equal(await p.getAttribute("html", "lang"), lang);
+				const suffix = lang === "ja" ? ".html" : "_en.html";
+				assert(p.url().endsWith("/" + base + suffix));
+				assert(
+					await p.evaluate(
+						() => document.documentElement.scrollWidth <= innerWidth,
+					),
+				);
+				for (const other of ["TERMS", "PRIVACY_POLICY", "delete-account"]) {
+					if (other !== base)
+						assert.equal(
+							await p
+								.locator('nav.related a[href="' + other + suffix + '"]')
+								.count(),
+							1,
+						);
+				}
+				if (base === "delete-account") {
+					const drafts = await p
+						.locator("a.action")
+						.evaluateAll((a) =>
+							a.map((x) => new URL(x.href).searchParams.get("body")),
+						);
+					assert(
+						drafts.length === 2 &&
+							drafts.every(Boolean) &&
+							drafts[0] !== drafts[1],
+					);
+				}
+			}
 		}
 		console.log("Support links OK");
 	} finally {

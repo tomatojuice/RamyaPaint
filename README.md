@@ -27,8 +27,12 @@
 
 RamyaChat と Rato Lab アカウントを共有しています。アカウントを残したまま RamyaPaint のクラウドデータのみの削除も申請できます。個人情報を含むお問い合わせは公開 Issue に書き込まないでください。
 
-- [プライバシーポリシー](https://tomatojuice.github.io/RamyaPaint/PRIVACY_POLICY.html)
-- [アカウントと関連データの削除申請](https://tomatojuice.github.io/RamyaPaint/delete-account.html)
+| ご案内 | 日本語 | English |
+| --- | --- | --- |
+| 利用規約 | [利用規約](https://tomatojuice.github.io/RamyaPaint/TERMS.html) | [Terms of Service](https://tomatojuice.github.io/RamyaPaint/TERMS_en.html) |
+| 個人情報 | [プライバシーポリシー](https://tomatojuice.github.io/RamyaPaint/PRIVACY_POLICY.html) | [Privacy Policy](https://tomatojuice.github.io/RamyaPaint/PRIVACY_POLICY_en.html) |
+| 削除申請 | [アカウントと関連データの削除](https://tomatojuice.github.io/RamyaPaint/delete-account.html) | [Account deletion](https://tomatojuice.github.io/RamyaPaint/delete-account_en.html) |
+
 - [お問い合わせ](mailto:ratolab@proton.me)
 
 ## ローカルで試す
