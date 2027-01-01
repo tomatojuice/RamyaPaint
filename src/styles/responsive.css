@@ -37,10 +37,10 @@
     height: calc(100dvh - 54px);
     flex-direction: column-reverse;
   }
-  section {
+  :where(main) > section {
     margin: 0;
   }
-  nav {
+  :where(main) > nav {
     position: static;
     transform: none;
     display: flex;
@@ -50,7 +50,7 @@
     justify-content: safe center;
     flex-shrink: 0;
   }
-  nav button {
+  :where(main) > nav button {
     min-width: 36px;
     flex: 1;
     max-width: 48px;
@@ -122,22 +122,22 @@
   .float {
     bottom: 3px;
   }
-  nav button {
+  :where(main) > nav button {
     height: 32px;
   }
 }
 
 @media (max-width: 480px) {
-  nav {
+  :where(main) > nav {
     gap: 0;
     padding: 5px 3px;
   }
-  nav button {
+  :where(main) > nav button {
     min-width: 0;
     flex: 1;
     padding: 0;
   }
-  nav svg {
+  :where(main) > nav svg {
     width: 18px;
     height: 18px;
   }
@@ -248,19 +248,19 @@ dialog h2 {
   header > i { display: none; }
   header #title { max-width: none; justify-content: flex-start; }
   header button { height: 42px; }
-  nav button { height: 46px; }
-  nav svg { width: 20px; height: 20px; }
+  :where(main) > nav button { height: 46px; }
+  :where(main) > nav svg { width: 20px; height: 20px; }
 }
 
 /* Compact landscape and resizable tablet windows. */
 @media (min-width: 831px) {
-  nav { max-height: calc(100% - 12px); overflow-y: auto; }
+  :where(main) > nav { max-height: calc(100% - 12px); overflow-y: auto; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   header { height: 44px; }
   main { height: calc(100dvh - 44px); }
-  nav { padding-block: 2px; }
-  nav button { height: 38px; }
+  :where(main) > nav { padding-block: 2px; }
+  :where(main) > nav button { height: 38px; }
   aside { bottom: 44px; max-height: calc(100% - 44px); }
   dialog { padding: 12px 16px; max-height: 94dvh; overflow-y: auto; }
 }

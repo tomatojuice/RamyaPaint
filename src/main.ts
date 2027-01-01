@@ -11,6 +11,7 @@ import { refresh, initCanvas, resizeCanvas, resetHistory } from "./canvas";
 import { enableSearch } from "./guide";
 import { startOffline, displayState } from "./offline";
 import { current } from "./pointer";
+import { setupHome, showHome } from "./home";
 import { initGallery } from "./gallery";
 import "./export";
 import { connectNotebook, artworkChanged, toggleNote } from "./notebook";
@@ -92,6 +93,7 @@ click("addPage", () => {
 window.onkeydown = (e) => {
   if (
     document.body.inert ||
+    !$("#studioHome").hidden ||
     document.querySelector("dialog[open]") ||
     current ||
     !w
@@ -167,8 +169,10 @@ window.addEventListener("paintlanguage", () => {
 });
 initCanvas(artworkChanged);
 initGallery(load);
+setupHome();
 document.body.inert = true;
-init().finally(() => {
+init().then(() => showHome()).finally(() => {
   document.body.inert = false;
+  document.body.classList.remove("rpStarting");
   if (native) requestAnimationFrame(() => native.postMessage(JSON.stringify({ action: "editorReady" })));
 });

@@ -34,7 +34,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET" || req.headers.has("authorization")) return;
   const url = new URL(req.url);
   if (req.mode === "navigate") url.search = "";
-  const target = url.href === scope ? urls[0] : url.href;
+  const target = url.href.replace(/\/index\.html$/, "/");
   if (!urls.includes(target)) return;
   event.respondWith(
     (async () => {

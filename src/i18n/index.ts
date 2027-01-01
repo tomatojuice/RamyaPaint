@@ -40,6 +40,8 @@ try {
   const saved = host.paintLocale?.choice ?? localStorage.getItem(preference);
   if (saved && supported(saved)) choice = saved;
 } catch {}
+const route = document.documentElement.dataset.route;
+if (route && supported(route)) choice=route;
 export let language = supported(choice) ? choice : detect();
 const engine = i18next.createInstance();
 void engine.init({
@@ -88,6 +90,24 @@ export function setupLanguage() {
     }
   }
   bindings.forEach((f) => f());
+  function choose(code:string){
+        choice = code;
+        try {
+          if (host.ReactNativeWebView)
+            host.ReactNativeWebView.postMessage(
+              JSON.stringify({ action: "language", key: choice }),
+            );
+          else localStorage.setItem(preference, choice);
+        } catch {}
+        update();
+  }
+  if(route!==undefined)document.addEventListener("click",e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const a=e.target instanceof Element?e.target.closest<HTMLAnchorElement>(".rpLanguages a"):null;
+    if(!a||!supported(a.lang))return;
+    e.preventDefault();
+    choose(a.lang);
+  });
   const button = document.getElementById("language")!;
   button.onclick = () => {
     const menu = document.createElement("dialog");
@@ -112,16 +132,8 @@ export function setupLanguage() {
       if (code !== "auto") b.lang = code;
       b.setAttribute("aria-pressed", String(code === choice));
       b.onclick = () => {
-        choice = code;
         menu.close();
-        try {
-          if (host.ReactNativeWebView)
-            host.ReactNativeWebView.postMessage(
-              JSON.stringify({ action: "language", key: choice }),
-            );
-          else localStorage.setItem(preference, choice);
-        } catch {}
-        update();
+        choose(code);
       };
       menu.append(b);
     }
@@ -130,7 +142,7 @@ export function setupLanguage() {
     menu.showModal();
   };
   window.addEventListener("storage", (e) => {
-    if (host.paintLocale || e.key !== preference) return;
+    if (route || host.paintLocale || e.key !== preference) return;
     choice = e.newValue && supported(e.newValue) ? e.newValue : "auto";
     const active = document.querySelector("dialog[open]");
     if (active) active.addEventListener("close", update, { once: true });

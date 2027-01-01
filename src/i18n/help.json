@@ -1,7 +1,7 @@
 {
   "en": [
     "Draw on the sample, open Notes and insert the page. Tap the picture to return to the drawing.",
-    "Open the four squares → New. Set title, dimensions and paper. Select the notes option to start writing.",
+    "Choose New drawing on the home screen. Set a title, size and paper, or select the notes option to start writing.",
     "Tap Brush twice for pencils, ink and stamps. Pick a hue on the strip, then a shade in the square. Adjust size and opacity. Pen pressure depends on your device.",
     "Preview text size and color or photo settings as you adjust them. Apply keeps changes. × cancels.",
     "Use + for a new layer and … for blending, lock, order or duplication. To draw, choose a visible unlocked layer.",
@@ -16,7 +16,7 @@
   ],
   "zh-CN": [
     "在示例上画几笔，打开笔记并插入此页。点插图回到画布。",
-    "点四格图标 → 新建，设置标题、尺寸和纸张。勾选先打开笔记可直接写作。",
+    "在首页选择“新建画作”，设置标题、尺寸和纸张。也可以选择先打开笔记。",
     "点两次画笔可选铅笔、毛笔和印章。先用彩条选色相，再用方框调色。可调大小和不透明度，压感取决于设备。",
     "实时预览文字大小、颜色和照片设置。点确定保留，点 × 取消。",
     "用 + 添加图层，点 … 调混合模式、锁定、排序或复制。绘画时选择可见且未锁定的图层。",
@@ -31,7 +31,7 @@
   ],
   "ko": [
     "예시에 그림을 그리고 노트를 열어 페이지를 넣으세요. 그림을 누르면 캔버스로 돌아갑니다.",
-    "네 칸 아이콘 → 새로 만들기에서 제목, 크기와 용지를 선택하세요. 노트부터 시작할 수도 있습니다.",
+    "홈에서 새 그림을 선택하고 제목, 크기와 용지를 정하세요. 노트를 먼저 열어 글쓰기를 시작할 수도 있습니다.",
     "브러시를 두 번 눌러 연필, 붓, 스탬프를 선택하세요. 색 띠와 사각형에서 색을 고르고 크기와 불투명도를 조절하세요. 필압은 기기에 따라 다릅니다.",
     "글자 크기와 색, 사진 설정을 미리 보세요. 확인으로 적용하고 ×로 취소합니다.",
     "+로 레이어를 추가하고 …에서 혼합, 잠금, 순서, 복제를 설정하세요. 보이는 잠금 해제 레이어에 그리세요.",
@@ -46,7 +46,7 @@
   ],
   "es": [
     "Dibuja en el ejemplo, abre Notas e inserta la página. Toca la imagen para volver al dibujo.",
-    "Pulsa los cuatro cuadrados → Crear. Elige título, tamaño y papel. Marca la opción de notas para empezar a escribir.",
+    "Elige Nuevo dibujo en el inicio. Indica el título, el tamaño y el papel o activa las notas para empezar a escribir.",
     "Pulsa Pincel dos veces para elegir lápiz, tinta o sellos. Elige tono en la banda y matiz en el cuadro. Ajusta tamaño y opacidad. La presión depende del dispositivo.",
     "Previsualiza tamaño y color de texto o ajustes de foto. Aplicar confirma y × cancela.",
     "Usa + para añadir capas y … para fusionar, bloquear, ordenar o duplicar. Dibuja en una capa visible sin bloqueo.",
@@ -61,7 +61,7 @@
   ],
   "pt-BR": [
     "Desenhe no exemplo, abra Notas e insira a página. Toque na imagem para voltar ao desenho.",
-    "Toque nos quatro quadrados → Criar. Escolha título, tamanho e papel. Marque a opção de notas para começar escrevendo.",
+    "Na tela inicial, toque em Novo desenho. Defina título, tamanho e papel ou escolha abrir as notas para começar a escrever.",
     "Toque duas vezes no pincel para escolher lápis, tinta ou carimbos. Escolha a cor na faixa e no quadrado. Ajuste tamanho e opacidade. A pressão depende do aparelho.",
     "Veja tamanho e cor do texto ou ajustes da foto em tempo real. Aplicar confirma e × cancela.",
     "Use + para criar camadas e … para mesclagem, bloqueio, ordem e cópia. Desenhe em uma camada visível e desbloqueada.",
@@ -76,7 +76,7 @@
   ],
   "hi": [
     "नमूने पर बनाएँ, नोट्स खोलें और पेज जोड़ें। चित्र पर टैप करके कैनवस पर लौटें।",
-    "चार खानों वाले बटन से नया चुनें। नाम, आकार और कागज़ चुनें। लिखने के लिए पहले नोट खोलें चुनें।",
+    "होम पर नया चित्र चुनें। शीर्षक, आकार और कागज़ तय करें। सीधे लिखने के लिए नोट खोलने का विकल्प चुनें।",
     "ब्रश दो बार दबाकर पेंसिल, स्याही या स्टैम्प चुनें। पट्टी और चौकोर खाने से रंग चुनें। आकार और अपारदर्शिता बदलें। दबाव डिवाइस पर निर्भर है।",
     "टेक्स्ट का आकार, रंग या फ़ोटो सेटिंग तुरंत देखें। लागू करें से रखें, × से रद्द करें।",
     "+ से परत जोड़ें। … से मिश्रण, लॉक, क्रम और कॉपी चुनें। दिख रही अनलॉक परत पर बनाएँ।",
@@ -91,7 +91,7 @@
   ],
   "ru": [
     "Нарисуйте что-нибудь в примере, откройте заметки и вставьте страницу. Нажмите на рисунок, чтобы вернуться к нему.",
-    "Нажмите четыре квадрата → Создать. Укажите название, размеры и бумагу. Чтобы начать с текста, отметьте пункт заметок.",
+    "На главной странице выберите «Новый рисунок». Укажите название, размер и бумагу или откройте заметки, чтобы начать писать.",
     "Дважды нажмите кисть для выбора карандаша, пера или штампа. Выберите цвет на полосе и оттенок в квадрате. Настройте размер и непрозрачность. Нажим зависит от устройства.",
     "Предпросмотр показывает размер и цвет текста или настройки фото. «Готово» применяет изменения, × отменяет.",
     "+ добавляет слой. В меню … доступны наложение, блокировка, порядок и копирование. Рисуйте на видимом разблокированном слое.",

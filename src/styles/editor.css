@@ -119,7 +119,7 @@ main {
   background: #f1f1f6;
   position: relative;
 }
-nav,
+:where(main) > nav,
 .float {
   background: white;
   position: absolute;
@@ -128,19 +128,19 @@ nav,
   padding: 6px;
   z-index: 2;
 }
-nav {
+:where(main) > nav {
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
   display: grid;
   gap: 4px;
 }
-nav button {
+:where(main) > nav button {
   width: 42px;
   height: 42px;
   color: #4f4c60;
 }
-nav svg {
+:where(main) > nav svg {
   width: 21px;
   height: 21px;
 }
@@ -150,7 +150,7 @@ nav svg {
 #hide2 {
   display: none;
 }
-section {
+:where(main) > section {
   flex: 1;
   min-width: 0;
   position: relative;

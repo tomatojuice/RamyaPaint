@@ -1,3 +1,5 @@
+import { generate } from "./src/seo/seo.mjs";
+import { dirname } from "node:path";
 import { createHash } from "node:crypto";
 const guide = read("src/guide.html", "utf8");
 import * as icons from "lucide";
@@ -129,11 +131,11 @@ const meta =
 const files = [];
 mkdirSync("dist", { recursive: true });
 const publish = (name, content) => {
+	mkdirSync(dirname("dist/" + name), { recursive: true });
 	write("dist/" + name, content);
 	files.push(name);
 };
-publish("index.html", index.replace("</head>", meta + "\n</head>"));
-publish("help.html", template("help"));
+await generate({publish,index,help: template("help"),guide,meta,guideTranslations});
 for (const [file, content] of styles) publish(file, content);
 publish("app.js", js + "\n/*!\n" + notices.replaceAll("*/", "* /") + "\n*/");
 const help = await build({
@@ -151,7 +153,7 @@ for (const file of files) version.update(read("dist/" + file));
 write(
 	"dist/sw.js",
 	sw
-		.replace("__FILES__", JSON.stringify(files))
+		.replace("__FILES__", JSON.stringify(files.filter(f=>!["robots.txt","sitemap.xml"].includes(f)).map(f=>f.replace(/index\.html$/,""))))
 		.replace("__VERSION__", version.digest("hex").slice(0, 20)),
 );
 

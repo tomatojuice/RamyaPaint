@@ -39,7 +39,7 @@ click("title", () => {
     },
   );
 });
-async function gallery() {
+export async function gallery() {
   if (!(await save())) return saveMenu();
   const list: Entry[] = (await io("all")).sort(
     (x: Entry, y: Entry) => y.updated - x.updated,
@@ -66,7 +66,7 @@ async function gallery() {
         shelf.append(el);
         click("go" + j, async () => {
           modal.close();
-          if (v.id !== w.id) await load(await io("get", v.id), true);
+          await openRecent(v);
         });
         click("del" + j, () =>
           confirmDelete(
@@ -89,6 +89,7 @@ async function gallery() {
                     : work(),
                   list.length > 1,
                 );
+              window.dispatchEvent(new Event("worksChanged"));
               await gallery();
             },
           ),
@@ -97,30 +98,10 @@ async function gallery() {
   }
   field("search").oninput = filter;
   filter();
-  click("new", () =>
-    dialog(
-      "新規作成",
-      `<input id="name" placeholder="${tr("作品タイトル")}"><div class="bar"><label>${tr("幅 px")}<input type=number value=1600 id="width"></label><label>${tr("高さ px")}<input type=number value=1200 id="height"></label></div><label>${tr("用紙")}</label><select id="paper">${options(papers)}</select><label><input id="asNote" type=checkbox> ${tr("ノートを開いて始める")}</label><small id="error"></small>`,
-      () => {
-        const x = +field("width").value,
-          y = +field("height").value;
-        if (
-          ![x, y].every((n) => Number.isInteger(n) && n >= 64 && n <= 4096) ||
-          x * y > 9000000
-        ) {
-          $("#error").textContent = tr("各辺64〜4096px、合計900万画素まで");
-          return false;
-        }
-        const n = field("asNote").checked;
-        load(
-          work(field("name").value || tr("無題"), x, y, field("paper").value),
-        ).then(() => toggleNote(n));
-      },
-    ),
-  );
+  click("new", newWork);
   click("sample", () => {
     modal.close();
-    load(demo());
+    return openEditor(demo());
   });
   click("open", async () => {
     if (native) {
@@ -145,7 +126,7 @@ async function gallery() {
     } else field("file").click();
   });
 }
-click("home", gallery);
+
 export async function restore(data: Uint8Array) {
   return restoreWork(await unpack(data));
 }
@@ -154,7 +135,7 @@ export async function restoreWork(d: Work) {
   d.id = uid();
   d.thumb = "";
   modal.close();
-  await load(d);
+  await openEditor(d);
   toast("別の作品として読み込みました");
 }
 field("file").onchange = async () => {
@@ -164,21 +145,32 @@ field("file").onchange = async () => {
   if (f) await restore(new Uint8Array(await f.arrayBuffer()));
 };
 
-// Native only. Dismiss the banner on close, search, or replacement by another dialog.
-const galleryHost = native;
-if (galleryHost) {
-  let previous = 0;
-  function reportGallery() {
-    const shelf = modal.open ? modal.querySelector("#shelf") : null;
-    const searching = modal.querySelector("#search") === document.activeElement;
-    const state = !shelf ? 0 : shelf.childElementCount && !searching ? 2 : 1;
-    if (previous === state) return;
-    previous = state;
-    galleryHost?.postMessage(JSON.stringify({action:"galleryVisibility",state}));
-  }
-  new MutationObserver(reportGallery).observe(modal,{
-    subtree:true, childList:true, attributes:true, attributeFilter:["open"]
-  });
-  modal.addEventListener("focusin",reportGallery);
-  modal.addEventListener("focusout",()=>queueMicrotask(reportGallery));
+
+export function newWork() { dialog(
+      "新規作成",
+      `<input id="name" placeholder="${tr("作品タイトル")}"><div class="bar"><label>${tr("幅 px")}<input type=number value=1600 id="width"></label><label>${tr("高さ px")}<input type=number value=1200 id="height"></label></div><label>${tr("用紙")}</label><select id="paper">${options(papers)}</select><label><input id="asNote" type=checkbox> ${tr("ノートを開いて始める")}</label><small id="error"></small>`,
+      () => {
+        const x = +field("width").value,
+          y = +field("height").value;
+        if (
+          ![x, y].every((n) => Number.isInteger(n) && n >= 64 && n <= 4096) ||
+          x * y > 9000000
+        ) {
+          $("#error").textContent = tr("各辺64〜4096px、合計900万画素まで");
+          return false;
+        }
+        const n = field("asNote").checked;
+        return openEditor(
+          work(field("name").value || tr("無題"), x, y, field("paper").value),
+        ).then(() => toggleNote(n));
+      },
+    ); }
+
+export async function openEditor(data:Work,existing=false) {
+  await load(data,existing);
+  if(w===data) window.dispatchEvent(new Event("enterEditor"));
+}
+export async function openRecent(v:Entry) {
+  if (v.id===w.id && v.updated===w.updated) window.dispatchEvent(new Event("enterEditor"));
+  else await openEditor(await io("get",v.id),true);
 }

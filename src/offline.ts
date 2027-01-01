@@ -32,8 +32,8 @@ export async function startOffline() {
   const fail = () =>
     show("オフライン起動を確認できません。接続と空き容量を確認してください");
   try {
-    const registration = await navigator.serviceWorker.register("./sw.js", {
-      scope: "./",
+    const registration = await navigator.serviceWorker.register("/sw.js", {
+      scope: "/",
       updateViaCache: "none",
     });
     function check() {

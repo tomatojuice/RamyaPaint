@@ -15,7 +15,7 @@ import {
   Shapes,
   Pipette,
 } from "lucide";
-import { namedLayer, Item } from "./model";
+import { work as makeWork, namedLayer, Item } from "./model";
 import { addAsset } from "./assets";
 import { draw, surface, stamps, preload } from "./paint";
 import {
@@ -313,7 +313,7 @@ const photoText = {
 let picking = false;
 async function choosePhoto(source: string) {
   if (picking) return;
-  if (p().layers.length > 38) return toast("空きレイヤーが2枚必要です");
+  if ($("#studioHome").hidden && p().layers.length > 38) return toast("空きレイヤーが2枚必要です");
   const work = w, page = p();
   picking = true;
   try {
@@ -333,7 +333,7 @@ async function choosePhoto(source: string) {
     picking = false;
   }
 }
-function photoMenu() {
+export function photoMenu() {
   dialog(
     "写真を追加",
     `<div class="bar">${btn("cam", Camera, "撮影", true)}${btn("album", ImagePlus, "写真を選ぶ", true)}${native ? btn("files",FolderOpen,photoText[language][0],true) : ""}</div><p>${tr("写真と、その上に描ける透明レイヤーを追加します。")}</p>`,
@@ -353,7 +353,8 @@ for (const id of ["image", "camera"])
     if (f) await insertPhoto(f);
   };
 async function insertPhoto(f: Blob) {
-    if (p().layers.length > 38) return toast("空きレイヤーが2枚必要です");
+    if ($("#studioHome").hidden && p().layers.length > 38) return toast("空きレイヤーが2枚必要です");
+    const fromHome = !$("#studioHome").hidden;
     const original = w,
       originalPage = p();
     const im = new Image();
@@ -376,6 +377,17 @@ async function insertPhoto(f: Blob) {
     );
     const assetId = await addAsset(blob);
     if (w !== original || p() !== originalPage) return;
+    if (fromHome) {
+      if ($("#studioHome").hidden) return;
+      const width=Math.max(64,tmp.width),height=Math.max(64,tmp.height);
+      const doc=makeWork(tr("写真"),width,height);
+      const x=(width-tmp.width)/2,y=(height-tmp.height)/2;
+      doc.pages[0].layers=[namedLayer("写真",[{kind:"photo",assetId,pts:[[x,y,1],[width-x,height-y,1]],alpha:1,size:1,color}]),
+        {...namedLayer("書き込み"),role:"markup"}];
+      const {openEditor}=await import("./gallery");
+      await openEditor(doc);
+      return;
+    }
     const z = Math.min(w.w / im.width, w.h / im.height),
       x = (w.w - im.width * z) / 2,
       y = (w.h - im.height * z) / 2;

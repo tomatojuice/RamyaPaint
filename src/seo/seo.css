@@ -1,0 +1,7 @@
+#rpIntro{max-width:720px;margin:32px auto 0;padding:18px 2px 8px;border-top:1px solid #ead8e1;color:#67495c;font-size:14px;line-height:1.7}
+#studioHome>#rpIntro{padding:20px}
+#rpIntro h1{margin:0;font-size:17px;color:#46233a;line-height:1.5}
+#rpIntro p{margin:8px 0}
+#rpIntro a,.rpLanguages a{color:#a51e54;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.rpLanguages{display:flex;flex-wrap:wrap;gap:0 16px;font-size:13px;margin-top:10px}
+.rpLanguages [aria-current]{font-weight:700;text-decoration:none;color:#442436}
