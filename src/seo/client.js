@@ -35,13 +35,11 @@ function sync(){
    const link=intro.querySelector("a");
    link.href="/"+code+"/help.html";
    link.textContent=manual;
+   intro.querySelector("#rpLab").firstChild.textContent=pages[code][6];
    document.querySelector(".rpWrap")?.append(intro);
- }
- for(const a of (intro||document).querySelectorAll(".rpLanguages a")){
-  if(a.lang===code)a.setAttribute("aria-current","page");
-  else a.removeAttribute("aria-current");
  }
 }
 window.addEventListener("rpHomeRendered",sync);
 window.addEventListener("paintlanguage",()=>queueMicrotask(sync));
 window.addEventListener("DOMContentLoaded",sync);
+window.addEventListener("rpHistorySync",sync);

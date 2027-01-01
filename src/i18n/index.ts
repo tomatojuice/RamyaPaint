@@ -101,13 +101,6 @@ export function setupLanguage() {
         } catch {}
         update();
   }
-  if(route!==undefined)document.addEventListener("click",e=>{
-    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    const a=e.target instanceof Element?e.target.closest<HTMLAnchorElement>(".rpLanguages a"):null;
-    if(!a||!supported(a.lang))return;
-    e.preventDefault();
-    choose(a.lang);
-  });
   const button = document.getElementById("language")!;
   button.onclick = () => {
     const menu = document.createElement("dialog");

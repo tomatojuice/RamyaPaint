@@ -2,6 +2,11 @@
 #studioHome>#rpIntro{padding:20px}
 #rpIntro h1{margin:0;font-size:17px;color:#46233a;line-height:1.5}
 #rpIntro p{margin:8px 0}
-#rpIntro a,.rpLanguages a{color:#a51e54;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
-.rpLanguages{display:flex;flex-wrap:wrap;gap:0 16px;font-size:13px;margin-top:10px}
-.rpLanguages [aria-current]{font-weight:700;text-decoration:none;color:#442436}
+#rpIntro a{color:#a51e54;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+
+#rpIntro .rpLinks{display:flex;align-items:center;flex-wrap:wrap;column-gap:24px}
+#rpIntro .rpLinks a{position:relative}
+#rpIntro #rpLab span{margin-inline-start:4px;text-decoration:none}
+#rpIntro .rpLinks a:hover{color:#711234}
+#rpIntro small{display:block;color:#795c6c;font-size:12px;margin:6px 0 12px}
+@media(min-width:640px){#rpLab:before{position:absolute;content:"";inset-inline-start:-12px;height:14px;border-inline-start:1px solid #d7bdc9}}

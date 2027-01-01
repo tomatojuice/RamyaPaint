@@ -1,3 +1,4 @@
+import { updateSettings } from "./updates";
 import { Brush, CircleHelp, Settings, Plus, Cloud, Image, ChevronRight, Globe, FolderOpen, Ellipsis } from "lucide";
 import { $, click, icon, dialog, modal, esc, toast } from "./ui";
 import { tr, language } from "./i18n";
@@ -63,6 +64,7 @@ function render(){
  const [title,create,photo,recent,all,settings,open,details]=labels[language];
  const cloud=!$("#cloud").hidden;
  home.setAttribute("aria-label",title);
+ brand($("header > strong"), title, returnHome);
  $("#home").title=title;
  $("#home").setAttribute("aria-label",title);
  home.innerHTML=`<div class="rpWrap">
@@ -74,6 +76,7 @@ function render(){
  <button id="rpCloud">${cloud?icon(Cloud)+tr("クラウド"):icon(FolderOpen)+tr("作品一覧")}</button></div>
  <div class="rpCaption"><h2>${recent}</h2><button id="rpAll">${all}${icon(ChevronRight)}</button></div>
  <div class="rpCards"></div></div>`;
+ brand($(".rpHead strong"),title,()=>{home.scrollTop=0});
  click("rpHelp",()=>$("#help").click());
  click("rpCreate",newWork);
  click("rpAll",gallery);
@@ -81,6 +84,7 @@ function render(){
  click("rpPhoto",photoMenu);
  click("rpSettings",()=>{
    dialog(settings,`<button id="rpLanguage">${icon(Globe)}${tr("言語")} · ${language}</button>`);
+   updateSettings();
    addSupport(modal);
    click("rpLanguage",()=>{modal.close();$("#language").click()});
  });
@@ -103,9 +107,58 @@ function render(){
  });
  window.dispatchEvent(new Event("rpHomeRendered"));
 }
+function brand(el:HTMLElement,title:string,go:()=>void){
+ el.setAttribute("role","button");
+ el.setAttribute("aria-label","RamyaPaint · "+title);
+ el.title=title;
+ el.tabIndex=0;
+ el.style.cursor="pointer";
+ el.onclick=go;
+ el.onkeydown=e=>{
+  if(e.key==="Enter"||e.key===" "){
+   e.preventDefault();
+   if(!e.repeat)go();
+  }
+ };
+}
+
+// Keep the editor in the same document. No work IDs or titles go into URLs.
+const webHistory=!native && document.documentElement.dataset.view==="app";
+let returning=false;
+function enterEditor(){
+ if(webHistory && history.state?.rpView!=="editor"){
+  history.pushState({...history.state,rpView:"editor"},"");
+ }
+ visible(false);
+}
+function returnHome(){
+ if(returning)return;
+ if(webHistory && history.state?.rpView==="editor")history.back();
+ else void showHome();
+}
+async function navigate(event:PopStateEvent){
+ if(event.state?.rpView==="editor"){
+  visible(false);
+  window.dispatchEvent(new Event("rpHistorySync"));
+  return;
+ }
+ if(event.state?.rpView!=="home" || !home.hidden || returning)return;
+ returning=true;
+ try{
+  for(const d of document.querySelectorAll<HTMLDialogElement>("dialog[open]"))d.close();
+  await showHome();
+  if(history.state?.rpView==="editor")visible(false);
+  else if(home.hidden)enterEditor(); // Failed save or storage read. Keep the editor.
+  window.dispatchEvent(new Event("rpHistorySync"));
+ }finally{ returning=false; }
+}
 export function setupHome(){
- click("home",showHome);
- window.addEventListener("enterEditor",()=>visible(false));
+ if(webHistory){
+  history.replaceState({...history.state,rpView:"home"},"");
+  window.addEventListener("popstate",navigate);
+ }
+ click("home",returnHome);
+ window.addEventListener("enterEditor",enterEditor);
  window.addEventListener("worksChanged",()=>{if(!home.hidden)void refresh()});
  window.addEventListener("paintlanguage",render);
  if(native){

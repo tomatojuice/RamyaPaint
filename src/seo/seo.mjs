@@ -14,9 +14,8 @@ export async function generate({publish,index,help,guide,meta,guideTranslations}
   const suffix=helpPage?"help.html":"";
   const path=lang=>(lang?lang+"/":"")+suffix;
   const alternates=[...codes,""].map(lang=>`<link rel="alternate" hreflang="${lang||"x-default"}" href="${base+path(lang)}">`).join("\n");
-  const nav='<nav class="rpLanguages">'+codes.map(lang=>`<a lang="${lang}" hreflang="${lang}" href="/${path(lang)}">${pages[lang][0]}</a>`).join(" ")+"</nav>";
   for(const lang of ["",...codes]){
-   const code=lang||"en",[,heading,summary,manual,about,first]=pages[code];
+   const code=lang||"en",[,heading,summary,manual,about,first,lab]=pages[code];
    const table=json("src/i18n/locales/"+code+".json");
    const t=k=>esc(table[k]||k);
    const url=base+path(lang);
@@ -46,12 +45,12 @@ ${helpPage?"":meta}`;
     const [intro,...sections]=guideTranslations[code]||[];
     if(code!=="ja")sections[0]=first;
     const translated=code==="ja"?guide:`<div class="guide"><div class="guideIntro">${esc(intro)}</div><input id="findHelp" type="search" aria-label="${t("使い方を検索")}" placeholder="${t("使い方を検索")}"><p id="noHelp" hidden>${t("該当なし")}</p>${sections.map((s,i)=>`<details><summary>${t(headings[i])}</summary><p>${esc(s)}</p></details>`).join("")}</div>`;
-    html=html.replace(guide,()=>translated+'<template id="guideJa">'+guide+'</template>'+nav)
+    html=html.replace(guide,()=>translated+'<template id="guideJa">'+guide+'</template>')
       .replace(/<h1>.*?<\/h1>/,()=>'<h1>'+esc(manual)+'</h1>')
       .replace('<a href="/index.html">作品を開く',`<a id="rpBack" href="/${lang?lang+"/":""}">${t("作品を開く")}`)
       .replaceAll('="言語"',`="${t("言語")}"`);
    }else{
-    const intro=`<footer id="rpIntro"><h1>RamyaPaint · ${esc(heading)}</h1><p>${esc(summary)}</p><a href="/${lang?lang+"/":""}help.html">${esc(manual)}</a>${nav}</footer>`;
+    const intro=`<footer id="rpIntro"><h1>RamyaPaint · ${esc(heading)}</h1><p>${esc(summary)}</p><div class="rpLinks"><a href="/${lang?lang+"/":""}help.html">${esc(manual)}</a><a id="rpLab" href="https://ratolab.uk/" target="_blank" rel="noopener noreferrer">${esc(lab)}<span aria-hidden="true"> ↗</span></a></div><small>© 2027 Rato Lab</small></footer>`;
     html=html.replace('<section id="studioHome" hidden></section>',()=>'<section id="studioHome">'+intro+'</section>')
       .replace('<header>', '<template id="rpShell"><header>')
       .replace('<script src="/seo.js">','</template><script src="/seo.js">')

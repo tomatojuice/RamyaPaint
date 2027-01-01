@@ -1,3 +1,4 @@
+import { monitorUpdates } from "./updates";
 import { tr } from "./i18n";
 import { native } from "./store";
 let state = "起動用のデータを確認中…";
@@ -36,6 +37,7 @@ export async function startOffline() {
       scope: "/",
       updateViaCache: "none",
     });
+    monitorUpdates(registration);
     function check() {
       const worker = registration.active;
       if (!worker) return;
