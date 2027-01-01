@@ -1,3 +1,4 @@
+import GalleryAds from "./GalleryAds";
 import {
 	Alert,
 	Linking,
@@ -20,6 +21,8 @@ export default function App() {
 		queue = useRef(Promise.resolve());
 	const { width, height } = useWindowDimensions();
 	const [loading, setLoading] = React.useState(true);
+	const [galleryState,setGalleryState] = React.useState(0);
+	const [language,setLanguage] = React.useState("auto");
 	const splashSize = Math.min(560, Math.min(width, height) * 0.8);
 	React.useEffect(() => {
 		if (!loading) return;
@@ -36,6 +39,7 @@ export default function App() {
 			.catch(() => "auto")
 			.then((choice) => {
 				if (!live) return;
+				setLanguage(choice);
 				const prefs = JSON.stringify({
 					language: latest.current,
 					choice,
@@ -67,6 +71,10 @@ export default function App() {
 
 	function receive(e: WebViewMessageEvent) {
 		const task = JSON.parse(e.nativeEvent.data);
+		if (task.action === "galleryVisibility") {
+			setGalleryState(task.state === 2 ? 2 : task.state === 1 ? 1 : 0);
+			return;
+		}
 		if (task.action === "editorReady") {
 			setLoading(false);
 			return;
@@ -107,6 +115,7 @@ export default function App() {
 			try {
 				if (task.action === "language") {
 					await fs.writeAsStringAsync(settingsFile, task.key);
+					setLanguage(task.key);
 					return;
 				}
 				reply(await handle(task));
@@ -124,6 +133,7 @@ export default function App() {
 					<WebView
 						ref={ref}
 						source={source}
+						onLoadStart={()=>setGalleryState(0)}
 						onLoadEnd={syncSystem}
 						onMessage={receive}
 						originWhitelist={["*"]}
@@ -134,6 +144,7 @@ export default function App() {
 						allowFileAccess={false}
 					/>
 				)}
+				<GalleryAds state={loading ? 0 : galleryState} language={language} />
 				{loading && (
 					<View
 						style={[

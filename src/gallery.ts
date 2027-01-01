@@ -163,3 +163,22 @@ field("file").onchange = async () => {
   if (f && f.size > 258 * 1024 ** 2) throw Error("非対応の作品形式・容量です");
   if (f) await restore(new Uint8Array(await f.arrayBuffer()));
 };
+
+// Native only. Dismiss the banner on close, search, or replacement by another dialog.
+const galleryHost = native;
+if (galleryHost) {
+  let previous = 0;
+  function reportGallery() {
+    const shelf = modal.open ? modal.querySelector("#shelf") : null;
+    const searching = modal.querySelector("#search") === document.activeElement;
+    const state = !shelf ? 0 : shelf.childElementCount && !searching ? 2 : 1;
+    if (previous === state) return;
+    previous = state;
+    galleryHost?.postMessage(JSON.stringify({action:"galleryVisibility",state}));
+  }
+  new MutationObserver(reportGallery).observe(modal,{
+    subtree:true, childList:true, attributes:true, attributeFilter:["open"]
+  });
+  modal.addEventListener("focusin",reportGallery);
+  modal.addEventListener("focusout",()=>queueMicrotask(reportGallery));
+}

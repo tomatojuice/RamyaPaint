@@ -11,5 +11,9 @@ module.exports = ({ config }) => {
 			],
 		];
 	}
-	return config;
+	// RamyaPaint AdMob
+ const androidAppId = process.env.ADMOB_ANDROID_APP_ID;
+ if (!/^ca-app-pub-[0-9]{16}~[0-9]{10}$/.test(androidAppId || "")) throw Error("Check ADMOB_ANDROID_APP_ID");
+ config.plugins = [...(config.plugins || []), ["react-native-google-mobile-ads", { androidAppId, delayAppMeasurementInit:true }]];
+ return config;
 };
